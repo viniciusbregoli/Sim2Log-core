@@ -1,0 +1,198 @@
+\documentclass[
+    12pt,               % Tamanho da fonte
+    openright,          % Capítulos começam em página ímpar
+    oneside,            % Impressão em um lado
+    a4paper,            % Tamanho do papel
+    brazil              % Idioma principal
+]{abntex2}
+
+% ---
+% Pacotes básicos
+% ---
+\usepackage{times}             % Usa fonte Times New Roman
+\usepackage[T1]{fontenc}        % Seleção de códigos de fonte
+\usepackage[utf8]{inputenc}     % Codificação do documento
+\usepackage{indentfirst}        % Indenta o primeiro parágrafo
+\usepackage{color}              % Controle das cores
+\usepackage{graphicx}           % Inclusão de gráficos
+\usepackage{adjustbox}          % Ajuste automático de tamanho de figuras
+\usepackage{changepage}         % Ajuste temporário de margens
+\usepackage{float}              % Controle de posicionamento de figuras
+\usepackage{microtype}          % Para melhorias de justificação
+\emergencystretch=2em
+\usepackage{lastpage}           % Para referência à última página
+\usepackage{listings}           % Para blocos de código
+\lstset{
+    breaklines=true,
+    breakatwhitespace=true,
+    basicstyle=\small\ttfamily,
+    columns=flexible,
+    inputencoding=utf8,
+    extendedchars=true
+}
+\renewcommand{\lstlistingname}{Código}
+\usepackage{amsmath}           % Para ambientes matemáticos
+\usepackage{algorithm}         % Para ambiente de algoritmos
+\usepackage{algpseudocode}     % Para pseudocódigo
+\usepackage{hyperref}          % Para links e referências no PDF
+
+% ---
+% Pacotes de citações
+% ---
+\usepackage[brazilian,hyperpageref]{backref}     % Páginas com as citações
+\usepackage[alf]{abntex2cite}   % Citações padrão ABNT
+
+% ---
+% Configurações do pacote backref
+% ---
+\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
+\renewcommand{\backref}{}
+\renewcommand*{\backrefalt}[4]{
+    \ifcase #1 %
+        Nenhuma citação no texto.%
+    \or
+        Citado na página #2.%
+    \else
+        Citado #1 vezes nas páginas #2.%
+    \fi}%
+
+% ---
+% Informações do documento
+% ---
+\titulo{DESENVOLVIMENTO DE GERADOR DE MODELOS DE SIMULAÇÃO PARA TOMADA DE DECISÃO NO CURTO PRAZO USANDO PROCESS MINING}
+\autor{VINÍCIUS LEOBET BREGOLI}
+\local{Curitiba}
+\data{2025}
+\orientador{Prof. Dr. Edson Emílio Scalabrin}
+\instituicao{%
+  PONTIFÍCIA UNIVERSIDADE CATÓLICA DO PARANÁ -- PUCPR
+  \par
+  ESCOLA POLITÉCNICA
+  \par
+  CURSO DE ENGENHARIA DE COMPUTAÇÃO}
+\tipotrabalho{Trabalho de Conclusão de Curso}
+\preambulo{Trabalho de Conclusão de Curso apresentado ao Curso de Engenharia de Computação da Pontifícia Universidade Católica do Paraná como requisito parcial para obtenção do grau de Bacharel em Engenharia de Computação.}
+
+% ---
+% Configurações de aparência do PDF
+% ---
+\definecolor{blue}{RGB}{41,5,195}
+
+\makeatletter
+\hypersetup{
+    pdftitle={\@title},
+    pdfauthor={\@author},
+    pdfsubject={\imprimirpreambulo},
+    pdfcreator={LaTeX with abnTeX2},
+    pdfkeywords={abnt}{latex}{tcc}{engenharia de computação},
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    filecolor=magenta,
+    urlcolor=blue,
+    bookmarksdepth=4,
+    pdfstartview=FitH,
+    unicode=true
+}
+\makeatother
+
+% Corrigir warnings do hyperref para títulos com acentos
+\pdfstringdefDisableCommands{%
+  \def\\{}%
+  \def\textbf#1{<#1>}%
+  \def\textit#1{<#1>}%
+  \def\uppercase#1{#1}%
+}
+
+% ---
+% Configurações de formatação ABNT
+% ---
+
+% Margens: 3cm superior e esquerda, 2cm inferior e direita
+\usepackage[
+    top=3cm,
+    left=3cm,
+    right=2cm,
+    bottom=2cm
+]{geometry}
+
+% Espaçamento 1,5 no texto
+\usepackage{setspace}
+
+% Configurações de parágrafo
+\setlength{\parindent}{1.3cm}
+\setlength{\parskip}{0.2cm}
+
+% Justificação do texto (já é padrão no LaTeX, mas garantindo)
+\usepackage{ragged2e}
+\justifying
+
+% Garantir que títulos também usem Times New Roman (ABNT exige mesma fonte)
+\renewcommand{\ABNTEXchapterfont}{\rmfamily\bfseries}
+\renewcommand{\ABNTEXsectionfont}{\rmfamily\bfseries}
+\renewcommand{\ABNTEXsubsectionfont}{\rmfamily\bfseries}
+\renewcommand{\ABNTEXsubsubsectionfont}{\rmfamily\bfseries}
+
+% Configuração para citações longas (espaçamento simples)
+\renewenvironment{citacao}{%
+    \small
+    \begin{singlespace}
+    \begin{list}{}{%
+        \setlength{\leftmargin}{4cm}%
+        \setlength{\parsep}{0pt}%
+        \setlength{\parskip}{0pt}%
+        \setlength{\itemsep}{0pt}%
+    }
+    \item\relax
+}{%
+    \end{list}
+    \end{singlespace}
+}
+
+% ---
+% Compila o índice
+% ---
+\makeindex
+
+% ----
+% Início do documento
+% ----
+\begin{document}
+
+\selectlanguage{brazil}
+\frenchspacing
+
+% ----------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ----------------------------------------------------------
+
+% ---
+% Capa
+% ---
+\imprimircapa
+
+% ---
+% Folha de rosto
+% ---
+\imprimirfolhaderosto*
+
+% ---
+% Elementos pré-textuais
+% ---
+\input{pretextual}
+
+% ----------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ----------------------------------------------------------
+\input{cap_introducao}
+\input{cap_referencial}
+\input{cap_metodologia}
+\input{cap_desenvolvimento}
+\input{cap_conclusao}
+
+% ----------------------------------------------------------
+% Elementos pós-textuais
+% ----------------------------------------------------------
+\input{postextual}
+
+\end{document}
