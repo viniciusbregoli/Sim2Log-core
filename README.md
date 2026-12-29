@@ -1,6 +1,10 @@
 # Sim2Log
 
-Sim2Log takes an event log in XES format, discovers the process behind it, simulates that process to produce a synthetic log, and checks how close the synthetic log is to the original. I built it as the code for my undergraduate thesis at PUCPR, "Simulation model generator for short-term decision-making using process mining" (2025). The thesis text is in [viniciusbregoli/TCC](https://github.com/viniciusbregoli/TCC) ([PDF](https://github.com/viniciusbregoli/TCC/blob/main/tcc.pdf)). The case study was a hospital's surgical scheduling, which is why the last step computes Operating Room Effectiveness (ORE) indicators.
+[Read the thesis in Portuguese](thesis/tcc.pdf) · [LaTeX source and build instructions](thesis/README.md) · [Run the simulator](#run-it)
+
+Sim2Log takes an XES event log, discovers a process model and simulates new cases. The Streamlit app compares the simulated log with the original so you can see how closely the model reproduces the process.
+
+I built it for my 2025 Computer Engineering thesis at PUCPR. The case study looked at surgical scheduling, which is why the final step calculates Operating Room Effectiveness (ORE). You can run the rest of the workflow with a general event log.
 
 ## Screenshots
 
@@ -78,6 +82,7 @@ print(results["validation_result"].similarity_percentage)
 | `converters/` | Scripts that turn the hospital spreadsheet export into an enriched XES log |
 | `app/` | Streamlit web app |
 | `docs/` | Sphinx documentation source |
+| [`thesis/`](thesis/) | Undergraduate thesis, figures, bibliography and PDF |
 | `test.py`, `test_mining_metrics.py` | Command-line scripts to run the workflow and debug the quality metrics |
 
 ## Docs
